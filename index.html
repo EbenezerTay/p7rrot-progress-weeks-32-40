@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>P7rrot: internship progress, Weeks 32 to 40</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&amp;display=swap"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&amp;display=swap">
+<style>@property --n { syntax: '<integer>'; inherits: false; initial-value: 0 }
+
+body { font-family: 'DM Sans', Arial, sans-serif; }
+
+section {
+  --ink: #0E1F24;
+  --ink2: #17323B;
+  --paper: #F6F3EB;
+  --paper2: #ECE7DA;
+  --cardL: #FBF9F4;
+  --green: #2DB87A;
+  --greenD: #126B43;
+  --mint: #86E5B8;
+  --coral: #FF7A4D;
+  --coralD: #B4441E;
+  --body: #47585D;
+  --bodyD: #BCD2CB;
+  --cream: #F4F1E8;
+  --line: #D8D2C2;
+  --lineD: rgba(244, 241, 232, 0.16);
+  counter-increment: page;
+  box-sizing: border-box;
+  padding: 128px;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--body);
+  font-family: 'DM Sans', Arial, sans-serif;
+}
+section.alt { background: var(--paper2); }
+section.dark { background: var(--ink); color: var(--bodyD); }
+section.ft { padding: 128px 128px 160px; }
+section.center { justify-content: center; }
+
+h1, h2, h3 { font-family: 'Space Grotesk', Arial, sans-serif; font-weight: 700; color: var(--ink); margin: 0; }
+h1 { font-size: 132px; line-height: 1.04; letter-spacing: -4px; }
+h2 { font-size: 72px; line-height: 1.08; letter-spacing: -2px; }
+h3 { font-size: 44px; line-height: 1.12; letter-spacing: -1px; }
+.dark h1, .dark h2, .dark h3 { color: var(--cream); }
+p { font-size: 32px; line-height: 1.35; margin: 0; }
+.hl { color: var(--mint); }
+.hlg { color: var(--greenD); }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--greenD); margin-bottom: 20px; }
+.dark .eyebrow { color: var(--mint); }
+
+/* footer */
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; display: flex; justify-content: space-between; }
+.fl { font-size: 24px; color: var(--body); }
+.pg { font-size: 24px; font-weight: 700; color: var(--body); }
+.pg::after { content: counter(page); }
+.dark .fl, .dark .pg { color: var(--bodyD); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(48px); } to { opacity: 1; transform: translateY(0px); } }
+@keyframes fadein { from { opacity: 0; } to { opacity: 1; } }
+@keyframes wipe { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes wipeup { from { opacity: 0; clip-path: inset(100% 0 0 0); } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } to { opacity: 1; transform: scale(1); } }
+@keyframes blurin { from { opacity: 0; filter: blur(16px); transform: translateY(24px); } to { opacity: 1; filter: blur(0px); transform: translateY(0px); } }
+@keyframes slidein { from { opacity: 0; transform: translateX(-56px); } to { opacity: 1; transform: translateX(0px); } }
+@keyframes drift1 { from { transform: translate(0px, 0px); } to { transform: translate(-140px, 70px); } }
+@keyframes drift2 { from { transform: translate(0px, 0px); } to { transform: translate(110px, -80px); } }
+@keyframes count { from { --n: 0; } }
+
+.rise { animation: rise 700ms cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+.fade { animation: fadein 800ms ease-out both; }
+.wipe { animation: wipe 900ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+.wipeup { animation: wipeup 1000ms cubic-bezier(0.65, 0, 0.35, 1) both; }
+.pop { animation: pop 550ms cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.blur { animation: blurin 1000ms cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+.slide { animation: slidein 700ms cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+.n { animation: count 1600ms cubic-bezier(0.16, 0.8, 0.24, 1) both, rise 700ms cubic-bezier(0.16, 0.8, 0.24, 1) both; }
+
+.d1 { animation-delay: 100ms; }
+.d2 { animation-delay: 200ms; }
+.d3 { animation-delay: 300ms; }
+.d4 { animation-delay: 400ms; }
+.d5 { animation-delay: 500ms; }
+.d6 { animation-delay: 600ms; }
+.d7 { animation-delay: 700ms; }
+.d8 { animation-delay: 800ms; }
+.d9 { animation-delay: 900ms; }
+
+/* glow blobs on dark slides */
+.blob { position: absolute; border-radius: 50%; }
+.b1 { left: 980px; top: 40px; width: 820px; height: 820px; background: radial-gradient(circle, rgba(45, 184, 122, 0.5) 0%, rgba(45, 184, 122, 0) 70%); animation: fadein 1400ms ease-out both, drift1 18s ease-in-out infinite alternate; }
+.b2 { left: 1300px; top: 500px; width: 440px; height: 440px; background: radial-gradient(circle, rgba(255, 122, 77, 0.42) 0%, rgba(255, 122, 77, 0) 70%); animation: fadein 1400ms ease-out both, drift2 14s ease-in-out infinite alternate; }
+
+/* cover */
+.rule { width: 160px; height: 8px; border-radius: 4px; background: var(--mint); margin-bottom: 40px; }
+.lede { font-size: 44px; line-height: 1.25; color: var(--bodyD); max-width: 1240px; margin-top: 40px; }
+
+/* numbers */
+.stats { flex: 1; display: flex; align-items: center; gap: 120px; }
+.hero { width: 820px; }
+.big { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 300px; line-height: 1; letter-spacing: -12px; font-weight: 700; color: var(--greenD); }
+.cap { font-size: 44px; line-height: 1.2; color: var(--ink); margin-top: 24px; }
+.side { flex: 1; display: flex; flex-direction: column; }
+.srow { display: flex; align-items: center; gap: 36px; padding: 32px 0; border-top: 2px solid var(--line); }
+.sn { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; line-height: 1; font-weight: 700; color: var(--ink); width: 72px; }
+.sl { font-size: 32px; color: var(--body); flex: 1; }
+
+/* timeline */
+.tline { position: relative; margin-top: auto; margin-bottom: auto; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; }
+.track { position: absolute; left: 14px; top: 12px; width: 1331px; height: 4px; border-radius: 2px; background: linear-gradient(90deg, #2DB87A, #126B43); }
+.dot { position: absolute; top: 0px; width: 28px; height: 28px; box-sizing: border-box; border-radius: 50%; background: var(--paper2); border: 4px solid var(--greenD); }
+.dot.last { background: var(--coral); border: 4px solid var(--coral); }
+.t1 { left: 0px; } .t2 { left: 333px; } .t3 { left: 666px; } .t4 { left: 998px; } .t5 { left: 1331px; }
+.tcol { padding: 72px 40px 0 0; }
+.date { font-size: 24px; font-weight: 700; letter-spacing: 1px; color: var(--greenD); }
+.ttl { font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--ink); margin-top: 16px; }
+.det { font-size: 32px; line-height: 1.35; color: var(--body); margin-top: 20px; }
+
+/* direction */
+.pills { display: flex; gap: 24px; margin-top: 64px; }
+.pill { display: flex; align-items: center; gap: 16px; padding: 20px 32px; border-radius: 999px; border: 2px solid var(--lineD); background: var(--ink2); }
+.pill x-icon { color: var(--mint); width: 40px; height: 40px; }
+.pt { font-size: 32px; font-weight: 500; color: var(--cream); }
+.stp { font-size: 32px; color: var(--bodyD); max-width: 1300px; margin-top: 40px; }
+
+/* discovery */
+.flow { display: flex; align-items: stretch; margin-top: auto; }
+.fcard { flex: 1; box-sizing: border-box; padding: 48px; border-radius: 24px; background: var(--cardL); border: 1px solid var(--line); }
+.ichip.lift { background: var(--ink2); }
+.fcard.hot { background: var(--ink); border: 1px solid var(--ink); }
+.flab { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--greenD); }
+.ftxt { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 44px; font-weight: 700; line-height: 1.15; letter-spacing: -1px; color: var(--ink); margin-top: 16px; }
+.hot .flab { color: var(--mint); }
+.hot .ftxt { color: var(--cream); }
+.arw { width: 112px; display: flex; align-items: center; justify-content: center; }
+.arw x-shape { width: 64px; height: 32px; background: var(--green); }
+.segs { display: flex; align-items: center; gap: 16px; margin-top: 56px; margin-bottom: auto; }
+.segl { font-size: 24px; color: var(--body); margin-right: 8px; }
+.chip { font-size: 24px; font-weight: 700; color: var(--ink); background: var(--paper2); border-radius: 999px; padding: 10px 24px; }
+
+/* cards */
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 32px; margin-top: auto; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: auto; margin-bottom: auto; }
+.bcard { box-sizing: border-box; padding: 40px; border-radius: 24px; background: var(--cardL); border: 1px solid var(--line); box-shadow: 0 8px 32px rgba(14, 31, 36, 0.06); }
+.ichip { width: 80px; height: 80px; border-radius: 50%; background: var(--ink); display: flex; align-items: center; justify-content: center; margin-bottom: 32px; }
+.ichip x-icon { width: 44px; height: 44px; color: var(--mint); }
+.bt { font-size: 32px; font-weight: 700; line-height: 1.2; color: var(--ink); }
+.bd { font-size: 32px; line-height: 1.35; color: var(--body); margin-top: 16px; }
+.note { font-size: 24px; color: var(--body); margin-top: 48px; margin-bottom: auto; }
+.bl { font-size: 32px; color: var(--body); margin-top: 24px; max-width: 1300px; }
+
+/* ai loop */
+.split { flex: 1; display: flex; align-items: center; gap: 64px; }
+.txtcol { width: 800px; }
+.ptx { font-size: 32px; color: var(--bodyD); margin-top: 32px; }
+.cycle { position: relative; width: 760px; height: 640px; }
+.cyc-svg { position: absolute; left: 0px; top: 0px; width: 760px; height: 640px; }
+.cchip { position: absolute; box-sizing: border-box; width: 280px; padding: 18px 0; border-radius: 999px; background: var(--ink2); border: 2px solid var(--mint); text-align: center; }
+.cct { font-size: 32px; font-weight: 700; color: var(--cream); }
+.c1 { left: 240px; top: 40px; } .c2 { left: 480px; top: 280px; } .c3 { left: 240px; top: 520px; } .c4 { left: 0px; top: 280px; }
+.crep { position: absolute; left: 280px; top: 302px; width: 200px; text-align: center; font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--mint); }
+
+/* tutoring */
+.tsplit { flex: 1; display: flex; align-items: center; gap: 96px; margin-top: 24px; }
+.steps { flex: 1; display: flex; flex-direction: column; gap: 40px; }
+.step { display: flex; align-items: center; gap: 32px; }
+.snum { width: 72px; height: 72px; border-radius: 50%; background: var(--greenD); display: flex; align-items: center; justify-content: center; }
+.snt { font-size: 32px; font-weight: 700; color: var(--cream); }
+.stx { font-size: 32px; color: var(--ink); flex: 1; }
+.tcard { width: 620px; box-sizing: border-box; padding: 56px; border-radius: 32px; background: var(--ink); }
+.tbig { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 240px; line-height: 1; letter-spacing: -8px; font-weight: 700; color: var(--mint); }
+.tc1 { font-size: 44px; font-weight: 700; line-height: 1.15; color: var(--cream); margin-top: 16px; }
+.tc2 { font-size: 24px; line-height: 1.45; color: var(--bodyD); margin-top: 24px; }
+
+/* growth */
+.gsplit { flex: 1; display: flex; align-items: flex-end; gap: 120px; margin-top: 24px; }
+.chart { width: 640px; height: 600px; display: flex; align-items: flex-end; gap: 80px; }
+.gcol { width: 240px; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; }
+.gnum { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; line-height: 1; font-weight: 700; color: var(--cream); margin-bottom: 20px; }
+.bar { width: 240px; border-radius: 16px 16px 0 0; }
+.bar1 { height: 200px; background: rgba(134, 229, 184, 0.35); }
+.bar2 { height: 400px; background: linear-gradient(180deg, #86E5B8, #2DB87A); }
+.glab { font-size: 24px; color: var(--bodyD); margin-top: 20px; }
+.chans { flex: 1; display: flex; flex-direction: column; }
+.ch { display: flex; align-items: center; gap: 28px; padding: 28px 0; border-top: 2px solid var(--lineD); }
+.ch x-icon { width: 48px; height: 48px; color: var(--mint); }
+.cht { font-size: 32px; color: var(--cream); flex: 1; }
+
+/* challenges */
+.ctab { margin-top: 56px; display: flex; flex-direction: column; }
+.chead { display: flex; gap: 64px; padding-bottom: 16px; }
+.chh { flex: 1; font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--greenD); }
+.crow { display: flex; gap: 64px; padding: 28px 0; border-top: 2px solid var(--line); }
+.ccell { flex: 1; display: flex; align-items: flex-start; gap: 20px; }
+.ccell x-icon { width: 40px; height: 40px; }
+.ic-warn { color: var(--coralD); }
+.ic-ok { color: var(--greenD); }
+.cq { font-size: 32px; font-weight: 700; line-height: 1.3; color: var(--ink); flex: 1; }
+.ca { font-size: 32px; line-height: 1.3; color: var(--body); flex: 1; }
+
+/* lessons */
+.lcard { box-sizing: border-box; padding: 48px 40px; border-radius: 24px; background: var(--cardL); border: 1px solid var(--line); }
+.lbar { width: 64px; height: 8px; border-radius: 4px; background: var(--green); margin-bottom: 32px; }
+.lnum { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 72px; line-height: 1; font-weight: 700; color: var(--greenD); }
+.lt { margin-top: 24px; }
+.ld { font-size: 32px; color: var(--body); margin-top: 20px; }
+
+/* next */
+.nsplit { flex: 1; display: flex; gap: 96px; align-items: flex-end; margin-top: 48px; }
+.nlist { flex: 1; display: flex; flex-direction: column; }
+.nrow { display: flex; align-items: center; gap: 28px; padding: 26px 0; border-top: 2px solid var(--lineD); }
+.nn { font-family: 'Space Grotesk', Arial, sans-serif; font-size: 32px; font-weight: 700; color: var(--mint); width: 56px; }
+.nt { font-size: 32px; color: var(--cream); flex: 1; }
+.thanks { width: 600px; }
+.tq { font-size: 32px; color: var(--bodyD); margin-top: 24px; }
+
+/* four-step timeline */
+.tline.four { grid-template-columns: 1fr 1fr 1fr 1fr; }
+.four .track { width: 1248px; }
+.four .t2 { left: 416px; }
+.four .t3 { left: 832px; }
+.four .t4 { left: 1248px; }
+.flow { margin-bottom: auto; }
+
+*{margin:0}html,body{height:100%;overflow:hidden}
+section{width:1920px;height:1080px;overflow:hidden;position:absolute!important;left:0;top:0;isolation:isolate;display:none!important}
+section.on,section.out{display:flex!important}section.out{z-index:0}section.on{z-index:1}
+p,li,h1,h2,h3{overflow-wrap:break-word;text-wrap:pretty}
+x-shape,x-icon{display:block;flex-shrink:0}
+x-shape{clip-path:polygon(0 30%,60% 30%,60% 0,100% 50%,60% 100%,60% 70%,0 70%)}
+.pg::after{content:none!important}
+body{background:#0E1F24}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:0 0;overflow:hidden}
+section.on.t-fade{animation:tfade 500ms ease both}section.on.t-zoom{animation:tzoom 800ms cubic-bezier(.2,.8,.2,1) both}section.on.t-push{animation:tpush 700ms cubic-bezier(.65,0,.35,1) both}
+@keyframes tfade{from{opacity:0}}@keyframes tzoom{from{opacity:0;transform:scale(.92)}}@keyframes tpush{from{transform:translateX(100%)}}
+#bar{position:fixed;left:0;bottom:0;height:4px;width:100%;background:#fff3;z-index:5}#bar i{display:block;height:100%;background:#86E5B8;transition:width .4s}
+#nav{position:fixed;right:16px;bottom:16px;display:flex;gap:6px;z-index:6;opacity:0;transition:opacity .25s}body.ui #nav,#nav:focus-within{opacity:1}
+#nav button{width:44px;height:44px;border:0;border-radius:12px;background:#000a;color:#fff;font:600 18px sans-serif;cursor:pointer}#nav button:focus-visible{outline:3px solid #86E5B8}
+@media (prefers-reduced-motion:reduce){section,section *{animation:none!important}}
+@media print{@page{size:1920px 1080px;margin:0}html,body{height:auto;overflow:visible}#stage{position:static;transform:none!important;height:auto;overflow:visible}section{display:flex!important;position:relative!important;break-after:page}section *{animation:none!important}#nav,#bar{display:none}}</style></head><body>
+<div id="stage">
+<section id="cover" class="dark center" data-transition="fade" data-transition-style="zoom 800ms">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<div class="rule wipe"></div>
+<p class="eyebrow rise d1">Internship progress · Weeks 32 to 40</p>
+<h1 class="blur d2">Building and<br>growing <span class="hl">P7rrot</span></h1>
+<div class="foot fade d6">
+<p class="fl">Ebenezer Tay Jin Fong</p>
+</div>
+</section>
+
+<section id="glance" class="ft" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow rise">Eight weeks at a glance</p>
+<div class="stats">
+<div class="hero">
+<p class="big n">10</p>
+<p class="cap rise d3">tasks: six on my own, four shared with my cofounder</p>
+</div>
+<div class="side">
+<div class="srow slide d2"><p class="sn">3</p><p class="sl">on product: tutoring on demand, AI website builder, PostHog analytics</p></div>
+<div class="srow slide d3"><p class="sn">3</p><p class="sl">on people and direction: customer segmentation, beta tutors, progress update with Ms Belinda</p></div>
+<div class="srow slide d4"><p class="sn">4</p><p class="sl">shared: AI training data, social media, user growth, Open House</p></div>
+</div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">2</p></div>
+</section>
+
+<section id="journey" class="alt ft" data-transition="fade">
+<p class="eyebrow rise">The journey</p>
+<h2 class="rise d1">Eight weeks, four fortnights</h2>
+<div class="tline four">
+<div class="track wipe d2"></div>
+<div class="dot t1 pop d3"></div>
+<div class="dot t2 pop d4"></div>
+<div class="dot t3 pop d5"></div>
+<div class="dot last t4 pop d6"></div>
+<div class="tcol rise d3"><p class="date">2 – 16 Nov</p><p class="ttl">Improved the AI</p><p class="det">Training on new educational datasets</p></div>
+<div class="tcol rise d4"><p class="date">16 – 30 Nov</p><p class="ttl">Set the direction</p><p class="det">Customer segmentation, update with Ms Belinda</p></div>
+<div class="tcol rise d5"><p class="date">30 Nov – 14 Dec</p><p class="ttl">Built new features</p><p class="det">Tutoring on demand, PostHog analytics</p></div>
+<div class="tcol rise d6"><p class="date">14 – 28 Dec</p><p class="ttl">Brought in tutors</p><p class="det">Website builder, three beta tutors, Open House</p></div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">3</p></div>
+</section>
+
+<section id="segments" class="ft" data-transition="fade">
+<p class="eyebrow rise">Weeks 34 to 36 · Customer segmentation</p>
+<h2 class="rise d1">Three groups, three different needs</h2>
+<div class="flow">
+<div class="fcard rise d2"><div class="ichip pop d4"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.100a4 4 0 0 1 0 7.800M22 21v-2a4 4 0 0 0-3-3.900"/></svg></x-icon></div><p class="flab">We had</p><p class="ftxt">One message for everyone</p></div>
+<div class="arw wipe d4"><x-shape kind="arrow-right"></x-shape></div>
+<div class="fcard rise d5"><div class="ichip pop d6"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.300-4.300"/></svg></x-icon></div><p class="flab">We split</p><p class="ftxt">Parents, private tutors and tuition centres</p></div>
+<div class="arw wipe d7"><x-shape kind="arrow-right"></x-shape></div>
+<div class="fcard hot rise d8"><div class="ichip lift pop d9"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M15 14c.2-1 .7-1.700 1.500-2.500A5 5 0 0 0 18 8 6 6 0 0 0 6 8c0 1.300.500 2.500 1.500 3.500.800.800 1.300 1.500 1.500 2.500z"/></svg></x-icon></div><p class="flab">Now</p><p class="ftxt">Each group’s own needs guide our outreach</p></div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">4</p></div>
+</section>
+
+<section id="align" class="alt ft" data-transition="fade">
+<p class="eyebrow rise">Weeks 34 to 36 · Update with Ms Belinda</p>
+<h2 class="rise d1">Keeping the startup and internship aligned</h2>
+<div class="grid3">
+<div class="bcard rise d2"><div class="ichip pop d4"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></x-icon></div><p class="bt">Shared</p><p class="bd">Business direction, customer outreach and product progress.</p></div>
+<div class="bcard rise d3"><div class="ichip pop d5"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></div><p class="bt">Checked</p><p class="bd">That our work still met the SPINOFF internship objectives.</p></div>
+<div class="bcard rise d4"><div class="ichip pop d6"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></x-icon></div><p class="bt">Planned</p><p class="bd">Clearer priorities for the rest of the internship.</p></div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">5</p></div>
+</section>
+
+<section id="tutoring" class="ft" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow rise">Weeks 36 to 40 · Tele-tutoring and beta tutors</p>
+<h2 class="rise d1">Tutoring on demand, like a teleconsult</h2>
+<div class="tsplit">
+<div class="steps">
+<div class="step slide d2"><div class="snum"><p class="snt">1</p></div><p class="stx">A student gets stuck on a question</p></div>
+<div class="step slide d3"><div class="snum"><p class="snt">2</p></div><p class="stx">They request a tutor inside P7rrot</p></div>
+<div class="step slide d4"><div class="snum"><p class="snt">3</p></div><p class="stx">They get help right then, without signing up for regular tuition</p></div>
+</div>
+<div class="tcard pop d3">
+<p class="tbig n">3</p>
+<p class="tc1">beta tutors onboarded</p>
+<p class="tc2">We’re testing the service with them before opening it to more tutors.</p>
+</div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">6</p></div>
+</section>
+
+<section id="posthog" class="ft" data-transition="fade">
+<p class="eyebrow rise">Weeks 36 to 38 · PostHog analytics</p>
+<h2 class="rise d1">Seeing what users really do</h2>
+<div class="flow">
+<div class="fcard rise d2"><div class="ichip pop d4"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></x-icon></div><p class="flab">Before</p><p class="ftxt">We relied on what users told us</p></div>
+<div class="arw wipe d4"><x-shape kind="arrow-right"></x-shape></div>
+<div class="fcard rise d5"><div class="ichip pop d6"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18M8 17v-5M13 17V7M18 17v-8"/></svg></x-icon></div><p class="flab">Added</p><p class="ftxt">PostHog tracks how they use P7rrot</p></div>
+<div class="arw wipe d7"><x-shape kind="arrow-right"></x-shape></div>
+<div class="fcard hot rise d8"><div class="ichip lift pop d9"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M15 14c.2-1 .7-1.700 1.500-2.500A5 5 0 0 0 18 8 6 6 0 0 0 6 8c0 1.300.500 2.500 1.500 3.500.800.800 1.300 1.500 1.500 2.500z"/></svg></x-icon></div><p class="flab">Now</p><p class="ftxt">Real behaviour can guide what we build</p></div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">7</p></div>
+</section>
+
+<section id="website" class="alt ft" data-transition="fade">
+<p class="eyebrow rise">Weeks 38 to 40 · AI website builder</p>
+<h2 class="rise d1">Better teaching websites for tutors</h2>
+<div class="grid3">
+<div class="bcard rise d2"><div class="ichip pop d4"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></x-icon></div><p class="bt">Accurate</p><p class="bd">Designs reflect what each tutor asked for.</p></div>
+<div class="bcard rise d3"><div class="ichip pop d5"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 2 3.100 6.300 6.900 1-5 4.900 1.200 6.800-6.200-3.200L5.800 21 7 14.200 2 9.300l6.900-1z"/></svg></x-icon></div><p class="bt">Realistic</p><p class="bd">Pages look more professional and visually consistent.</p></div>
+<div class="bcard rise d4"><div class="ichip pop d6"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20 15 15 0 0 1 0-20"/></svg></x-icon></div><p class="bt">Usable</p><p class="bd">Layouts work in practice as well as looking good.</p></div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">8</p></div>
+</section>
+
+<section id="ai" class="dark ft" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow rise">Weeks 32 to 34 · AI training data · Shared</p>
+<div class="split">
+<div class="txtcol">
+<h2 class="rise d1">Better data, better answers</h2>
+<p class="ptx rise d2">Students rely on P7rrot’s answers. We reviewed new educational datasets, used them to train the model, and checked its answers by hand.</p>
+</div>
+<div class="cycle">
+<svg class="cyc-svg" viewBox="0 0 760 640" width="760" height="640" aria-label="A loop of four steps that repeats: new datasets, train model, test by hand, fix errors">
+<circle cx="380" cy="320" r="240" fill="none" stroke="#86E5B8" stroke-opacity="0.4" stroke-width="4" stroke-dasharray="1508" stroke-dashoffset="0" transform="rotate(-90 380 320)">
+<animate attributeName="stroke-dashoffset" values="1508;1508;0" keyTimes="0;0.2;1" dur="1.6s" begin="0s"/>
+</circle>
+<circle cx="380" cy="80" r="12" fill="#FF7A4D">
+<animateMotion path="M0 0 A240 240 0 0 1 0 480 A240 240 0 0 1 0 0" dur="8s" begin="1.6s" repeatCount="indefinite"/>
+</circle>
+</svg>
+<p class="crep fade d8">Repeat</p>
+<div class="cchip c1 pop d3"><p class="cct">New datasets</p></div>
+<div class="cchip c2 pop d5"><p class="cct">Train model</p></div>
+<div class="cchip c3 pop d7"><p class="cct">Test by hand</p></div>
+<div class="cchip c4 pop d9"><p class="cct">Fix errors</p></div>
+</div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">9</p></div>
+</section>
+
+<section id="social" class="dark ft" data-transition="push" data-transition-style="cover right 700ms">
+<p class="eyebrow rise">Weeks 38 to 40 · Social media and user growth · Shared</p>
+<h2 class="rise d1">How we doubled our users</h2>
+<div class="gsplit">
+<div class="chart" aria-label="Bar chart: over 300 users at Week 38, over 600 at Week 40">
+<div class="gcol">
+<p class="gnum n">300+</p>
+<div class="bar bar1 wipeup d2"></div>
+<p class="glab">Week 38</p>
+</div>
+<div class="gcol">
+<p class="gnum n">600+</p>
+<div class="bar bar2 wipeup d4"></div>
+<p class="glab">Week 40</p>
+</div>
+</div>
+<div class="chans">
+<div class="ch slide d3"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m22 2-7 20-4-9-9-4zM22 2 11 13"/></svg></x-icon><p class="cht">Organic posts on Facebook, TikTok and Instagram</p></div>
+<div class="ch slide d4"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 9 12 4 2 9l10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/></svg></x-icon><p class="cht">Content built around P7rrot’s educational benefits</p></div>
+<div class="ch slide d5"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></x-icon><p class="cht">New channels for talking with parents and students</p></div>
+<div class="ch slide d6"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.100a4 4 0 0 1 0 7.800M22 21v-2a4 4 0 0 0-3-3.900"/></svg></x-icon><p class="cht">A team result: social media, outreach and product fixes together</p></div>
+</div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">10</p></div>
+</section>
+
+<section id="openhouse" class="alt ft" data-transition="fade">
+<p class="eyebrow rise">Weeks 38 to 40 · Open House · Shared</p>
+<h2 class="rise d1">Getting P7rrot ready to show</h2>
+<div class="grid3">
+<div class="bcard rise d2"><div class="ichip pop d4"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></x-icon></div><p class="bt">Slides</p><p class="bd">Explain what P7rrot does and where the business is going.</p></div>
+<div class="bcard rise d3"><div class="ichip pop d5"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3 20 12 6 21z"/></svg></x-icon></div><p class="bt">Live demos</p><p class="bd">Show the platform working, which says more than a description.</p></div>
+<div class="bcard rise d4"><div class="ichip pop d6"><x-icon><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="7" r="4"/><path d="M2 21v-2a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v2M16 3.100a4 4 0 0 1 0 7.800M22 21v-2a4 4 0 0 0-3-3.900"/></svg></x-icon></div><p class="bt">Name cards</p><p class="bd">Make it easy to follow up with people we meet.</p></div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">11</p></div>
+</section>
+
+<section id="challenges" class="ft" data-transition="fade">
+<p class="eyebrow rise">Risks and fixes</p>
+<h2 class="rise d1">Challenges, and how we handled them</h2>
+<div class="ctab">
+<div class="chead fade d2"><p class="chh">Challenge</p><p class="chh">What we did</p></div>
+<div class="crow rise d3">
+<div class="ccell"><x-icon class="ic-warn"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.010"/></svg></x-icon><p class="cq">Tutors have to trust a brand-new tutoring system</p></div>
+<div class="ccell"><x-icon class="ic-ok"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="ca">Started small, with three beta tutors, before opening it up</p></div>
+</div>
+<div class="crow rise d5">
+<div class="ccell"><x-icon class="ic-warn"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.010"/></svg></x-icon><p class="cq">Parents, tutors and centres want different things</p></div>
+<div class="ccell"><x-icon class="ic-ok"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="ca">Segmented customers with our mentor, by need</p></div>
+</div>
+<div class="crow rise d7">
+<div class="ccell"><x-icon class="ic-warn"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 20h20zM12 10v4M12 17v.010"/></svg></x-icon><p class="cq">Knowing what users really do, not just what they say</p></div>
+<div class="ccell"><x-icon class="ic-ok"><svg viewBox="0 0 24 24" width="100%" height="100%" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m8 12 3 3 5-6"/></svg></x-icon><p class="ca">Added PostHog behaviour data alongside direct conversations</p></div>
+</div>
+</div>
+<div class="foot"><p class="fl">P7rrot · Internship progress, Weeks 32 to 40</p><p class="pg">12</p></div>
+</section>
+
+<section id="next" class="dark">
+<div class="blob b1"></div>
+<div class="blob b2"></div>
+<p class="eyebrow rise">What’s next</p>
+<h2 class="rise d1">Our plan for the next period</h2>
+<div class="nsplit">
+<div class="nlist">
+<div class="nrow slide d2"><p class="nn">01</p><p class="nt">Refine the teleconsult system for on-demand tutoring</p></div>
+<div class="nrow slide d3"><p class="nn">02</p><p class="nt">Onboard more qualified tutors</p></div>
+<div class="nrow slide d4"><p class="nn">03</p><p class="nt">Grow users through targeted outreach and marketing</p></div>
+<div class="nrow slide d5"><p class="nn">04</p><p class="nt">Keep improving the AI website builder for tutors</p></div>
+</div>
+<div class="thanks">
+<h1 class="blur d6">Thank <span class="hl">you</span></h1>
+<p class="tq rise d8">Questions are welcome.</p>
+</div>
+</div>
+</section>
+
+</div>
+<div id="bar"><i></i></div>
+<div id="nav"><button id="prev" aria-label="Previous slide">&#8592;</button><button id="next_" aria-label="Next slide">&#8594;</button><button id="fs" aria-label="Full screen">&#x26F6;</button></div>
+<script>const S=[...document.querySelectorAll('section')],stage=document.getElementById('stage'),fill=document.querySelector('#bar i');let i=-1,timer;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function fit(){const k=Math.min(innerWidth/1920,innerHeight/1080);stage.style.transform=`scale(${k}) translate(-50%,-50%)`}
+function count(s){if(calm)return;s.querySelectorAll('.n').forEach(e=>{const t=e.dataset.t??=e.textContent,m=t.match(/^(\d+)(.*)$/);if(!m)return;const t0=performance.now(),run=e._r=(e._r||0)+1;(function f(){if(e._r!==run)return;const p=Math.min(1,(performance.now()-t0)/1500);e.textContent=p<1?Math.round(m[1]*(1-(1-p)**3))+m[2]:t;if(p<1)requestAnimationFrame(f)})()})}
+function go(n){n=Math.max(0,Math.min(S.length-1,n));if(n===i)return;const a=S[i],b=S[n],fwd=n>i;clearTimeout(timer);S.forEach(s=>s.classList.remove('on','out','t-fade','t-zoom','t-push'));
+if(a){const st=a.dataset.transitionStyle||'';a.classList.add('out');b.classList.add(fwd&&a.dataset.transition==='push'?'t-push':fwd&&st.startsWith('zoom')?'t-zoom':'t-fade');timer=setTimeout(()=>a.classList.remove('out'),850)}
+b.classList.add('on');b.querySelectorAll('svg').forEach(v=>{if(v.querySelector('animate,animateMotion')){v.setCurrentTime(0);if(calm)v.pauseAnimations()}});count(b);i=n;fill.style.width=(n+1)/S.length*100+'%';history.replaceState(null,'','#'+(n+1))}
+addEventListener('resize',fit);fit();
+const full=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen?.();
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key;if(k===' '&&e.target.tagName==='BUTTON')return;if(['ArrowRight','ArrowDown','PageDown',' '].includes(k)){e.preventDefault();go(i+1)}else if(['ArrowLeft','ArrowUp','PageUp'].includes(k)){e.preventDefault();go(i-1)}else if(k==='Home')go(0);else if(k==='End')go(S.length-1);else if(k==='f'||k==='F')full()});
+let x0=null,swiped=false;addEventListener('touchstart',e=>{x0=e.touches[0].clientX;swiped=false},{passive:true});addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){swiped=true;go(i+(d<0?1:-1))}});
+stage.addEventListener('click',()=>{if(!swiped)go(i+1);swiped=false});
+prev.onclick=()=>go(i-1);next_.onclick=()=>go(i+1);fs.onclick=full;
+let h;const wake=()=>{document.body.classList.add('ui');clearTimeout(h);h=setTimeout(()=>document.body.classList.remove('ui'),2500)};addEventListener('mousemove',wake);addEventListener('touchstart',wake,{passive:true});wake();
+addEventListener('hashchange',()=>go((+location.hash.slice(1)||1)-1));document.fonts.ready.then(()=>go((+location.hash.slice(1)||1)-1));</script></body></html>
